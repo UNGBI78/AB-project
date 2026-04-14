@@ -1,0 +1,9 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<h2>운행기록 엑셀 업로드</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="file" name="excel_file" accept=".xlsx, .xls">
+    <button type="submit" class="button">업로드 시작</button>
+</form>
+{% endblock %}

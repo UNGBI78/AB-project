@@ -1,5 +1,6 @@
 from django.contrib import admin
-
+from django.urls import path
+from operations.views import upload_excel_view
 from operations.models import Driver, RouteRate, DailyOperation
 
 
@@ -17,3 +18,12 @@ class RouteRateAdmin(admin.ModelAdmin):
 class DailyOperationAdmin(admin.ModelAdmin):
     list_display = ('date', 'arrival', 'car_no_4', 'applied_price', 'status')
     list_filter = ('status', 'date')
+    change_list_template = "admin/operation_change_list.html"
+
+    def get_urls(self):
+        urls = super().get_urls()
+
+        custom_urls = [
+            path('upload-excel/', self.admin_site.admin_view(upload_excel_view), name='upload-excel'),
+        ]
+        return custom_urls + urls
