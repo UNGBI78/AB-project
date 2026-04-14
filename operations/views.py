@@ -11,7 +11,6 @@ def upload_excel_view(request):
 
         try:
             data_list = parse_logistics_excel(excel_file)
-
             success_count = 0
             fail_count = 0
 
@@ -26,6 +25,7 @@ def upload_excel_view(request):
 
                 DailyOperation.objects.create(
                     date=datetime.date.today(),
+                    region=row['region'],
                     ton=row['ton'],
                     arrival=row['arrival'],
                     car_no_4=row['car_no_4'],

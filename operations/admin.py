@@ -16,13 +16,12 @@ class RouteRateAdmin(admin.ModelAdmin):
 
 @admin.register(DailyOperation)
 class DailyOperationAdmin(admin.ModelAdmin):
-    list_display = ('date', 'arrival', 'car_no_4', 'applied_price', 'status')
-    list_filter = ('status', 'date')
+    list_display = ('date', 'region', 'ton', 'arrival', 'car_no_4', 'source_type', 'applied_price', 'status')
+    list_filter = ('region', 'status', 'date')
     change_list_template = "admin/operation_change_list.html"
 
     def get_urls(self):
         urls = super().get_urls()
-
         custom_urls = [
             path('upload-excel/', self.admin_site.admin_view(upload_excel_view), name='upload-excel'),
         ]
